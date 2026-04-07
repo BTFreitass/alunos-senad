@@ -1,11 +1,10 @@
-package com.exemplo.academyspring.repository;
+package com.exemplo.crudmongo.repository;
 
-import com.exemplo.academyspring.model.Aluno;
+import com.exemplo.crudmongo.Model.Aluno; // Importação corrigida
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-
 import java.util.List;
 
 @Repository

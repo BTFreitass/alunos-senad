@@ -1,4 +1,4 @@
-package com.exemplo.academyspring.model;
+package com.exemplo.crudmongo.Model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

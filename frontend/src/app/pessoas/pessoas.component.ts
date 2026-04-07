@@ -1,25 +1,26 @@
 import { Component } from '@angular/core';
-import { AlunoService } from './aluno.service';
+import { PessoasService } from '../pessoas.service'; // Importação corrigida
 
 @Component({
-  selector: 'app-alunos',
-  templateUrl: './alunos.component.html'
+  selector: 'app-pessoas', // Verificado no teu projeto original
+  templateUrl: './pessoas.component.html'
 })
-export class AlunosComponent {
+export class PessoasComponent {
   alunos: any[] = [];
   mediaCalculada: number | null = null;
 
-  constructor(private alunoService: AlunoService) {}
+  constructor(private pessoasService: PessoasService) {}
 
   calcularMedia() {
-    this.alunoService.calcularMediaEnade().subscribe(media => {
+    this.pessoasService.calcularMediaEnade().subscribe(media => {
       this.mediaCalculada = media;
       alert('A média ENADE dos alunos ativos é: ' + media);
     });
   }
 
   filtrarAcimaDaMedia() {
-    this.alunoService.buscarAlunosAcimaMediaEnade().subscribe(dados => {
+    this.pessoasService.buscarAlunosAcimaMediaEnade().subscribe(dados => {
       this.alunos = dados;
     });
   }
+}

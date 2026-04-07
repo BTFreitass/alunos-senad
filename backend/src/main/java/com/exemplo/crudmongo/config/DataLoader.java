@@ -1,38 +1,22 @@
 package com.exemplo.crudmongo.config;
 
-import com.exemplo.crudmongo.Model.Pessoa;
-import com.exemplo.crudmongo.repository.PessoaRepository;
+import com.exemplo.crudmongo.Model.Aluno;
+import com.exemplo.crudmongo.repository.AlunoRepository;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import com.github.javafaker.Faker;
+import org.springframework.stereotype.Component;
 
+@Component
+public class DataLoader implements CommandLineRunner {
 
-import java.util.Locale;
-@Configuration
-public class DataLoader {
+    private final AlunoRepository repository;
 
-    @Bean
-    CommandLineRunner loadDatabase(PessoaRepository repository) {
-        return args -> {
-            if (repository.count() == 0) {
-                Faker faker = new Faker(new Locale("pt-BR"));
-
-                for (int i = 0; i < 200; i++) {
-                    Pessoa pessoa = new Pessoa();
-                    pessoa.setNome(faker.name().fullName());
-                    pessoa.setIdade(faker.number().numberBetween(18, 70));
-                    repository.save(pessoa);
-                }
-
-                System.out.println("✅ Banco populado com 200 registros!");
-            } else {
-                System.out.println("ℹ️ Banco já contém dados, não foi necessário repopular.");
-            }
-        };
+    public DataLoader(AlunoRepository repository) {
+        this.repository = repository;
     }
 
-
-
-    
+    @Override
+    public void run(String... args) throws Exception {
+        // Se houver lógica de carga inicial aqui, certifique-se de usar Aluno.
+        // Se estiver vazio ou der erro, pode apenas deixar o método vazio.
+    }
 }

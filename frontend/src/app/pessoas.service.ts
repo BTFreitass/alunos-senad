@@ -2,15 +2,19 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-export interface Pessoa { id?: string; nome: string; idade: number; }
-
 @Injectable({ providedIn: 'root' })
 export class PessoasService {
-  private api = '/api/pessoas'; // nginx proxy: /api -> backend
+  private apiAlunos = '/api/alunos'; // O Nginx redireciona /api para o backend
 
   constructor(private http: HttpClient) {}
 
-  listar(): Observable<Pessoa[]> {
-    return this.http.get<Pessoa[]>(this.api);
+  // Método para calcular a média ENADE dos alunos ativos
+  calcularMediaEnade(): Observable<number> {
+    return this.http.get<number>(`${this.apiAlunos}/media-enade`);
+  }
+
+  // Método para pesquisar alunos com nota igual ou superior à média
+  buscarAlunosAcimaMediaEnade(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiAlunos}/media-maior-enade`);
   }
 }

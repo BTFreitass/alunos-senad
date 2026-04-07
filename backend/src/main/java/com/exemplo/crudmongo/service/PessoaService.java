@@ -1,20 +1,22 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+package com.exemplo.crudmongo.service;
 
-@Injectable({
-  providedIn: 'root'
-})
-export class AlunoService {
-  private apiUrl = 'http://localhost:8080/api/alunos';
+import com.exemplo.crudmongo.Model.Aluno;
+import com.exemplo.crudmongo.repository.AlunoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
 
-  constructor(private http: HttpClient) { }
+@Service
+public class PessoaService {
 
-  calcularMediaEnade(): Observable<number> {
-    return this.http.get<number>(`${this.apiUrl}/media-enade`);
-  }
+    @Autowired
+    private AlunoRepository repository;
 
-  buscarAlunosAcimaMediaEnade(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/media-maior-enade`);
-  }
+    public Double calcularMediaEnadeAtivos() {
+        return repository.calcularMediaEnadeAtivos();
+    }
+
+    public List<Aluno> findAlunosAtivosAcimaMediaEnade(Double media) {
+        return repository.findAlunosAtivosAcimaMediaEnade(media);
+    }
 }
