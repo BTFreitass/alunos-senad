@@ -1,0 +1,27 @@
+<nav>
+  <button (click)="calcularMedia()">Calcular Média ENADE</button>
+  <button (click)="filtrarAcimaDaMedia()">Pesquisar Aluno (Acima da Média)</button>
+</nav>
+
+<div *ngIf="mediaCalculada != null">
+  <p>Média dos Alunos Ativos: {{ mediaCalculada }}</p>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Matrícula</th>
+      <th>Email</th>
+      <th>Nota ENADE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let aluno of alunos">
+      <td>{{ aluno.nome }}</td>
+      <td>{{ aluno.matricula }}</td>
+      <td>{{ aluno.email }}</td>
+      <td>{{ aluno.notaEnade }}</td>
+    </tr>
+  </tbody>
+</table>
